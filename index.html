@@ -1,19 +1,533 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#233c32"><title>For you ♡</title>
-<style>
-*{box-sizing:border-box} :root{--ink:#20352c;--wine:#772c42;--paper:#f8f3e9;--sage:#a9bca5}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:30px 18px;background:radial-gradient(ellipse at 15% 8%,#91aa91,transparent 55%),linear-gradient(155deg,#3b5948,#20362e);font-family:Arial,sans-serif;color:var(--ink)}main{width:min(100%,410px);border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 24px 70px #10271d70;position:relative;text-align:center;padding:24px 24px 27px}.eyebrow{font:italic;font-size:10px;font-weight:700;letter-spacing:3px;color:#586b5c;text-transform:uppercase;display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 23px}.eyebrow:before,.eyebrow:after{content:"";width:26px;height:1px;background:#a4b09d}.art{position:relative;width:100%;aspect-ratio:1.13;margin:0 auto 22px;display:grid;place-items:center}.disc{position:absolute;width:78%;aspect-ratio:1;right:0;top:3%;border-radius:50%;background:repeating-radial-gradient(circle,#262b29 0 2px,#373c38 3px 4px,#171d1a 5px 6px);box-shadow:0 8px 18px #18261c40;transform:rotate(-20deg)}.disc:after{content:"";position:absolute;inset:37%;border-radius:50%;background:radial-gradient(circle,#202b23 0 12%,#adbc9f 13% 100%)}.cover{position:absolute;left:0;top:5%;width:81%;aspect-ratio:1;border-radius:13px;overflow:hidden;box-shadow:0 12px 25px #28382b50;background:linear-gradient(145deg,#c1d1b6,#73947d);display:grid;place-items:center}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.fallback{font:italic 54px Georgia,serif;color:#f8f3e9}.playing .disc{animation:spin 5s linear infinite}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}h1{font:700 clamp(23px,6.2vw,30px)/1.16 Georgia,serif;letter-spacing:-.7px;margin:0 auto 8px;max-width:330px;color:#263a2f}.subtitle{font-size:14px;font:italic;color:#667267;margin:0 0 22px;line-height:1.6;stroke-linecap: round}.player{border-radius:21px;background:#e6eadc;padding:17px 15px;display:flex;align-items:center;gap:13px;text-align:left}.play{width:52px;height:52px;border:0;border-radius:50%;background:var(--wine);color:white;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 4px 10px #772c4230}.play svg{width:23px;height:23px;fill:currentColor}.track{flex:1;min-width:0}.trackname{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#45574a;margin-bottom:7px}input{display:block;width:100%;height:5px;margin:7px 0 8px;appearance:none;-webkit-appearance:none;border-radius:8px;background:linear-gradient(to right,#772c42 var(--progress,0%),#bac7b5 var(--progress,0%));cursor:pointer}input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--wine)}input::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--wine)}.times{display:flex;justify-content:space-between;font-size:11px;color:#556459;font-variant-numeric:tabular-nums}.footer{margin-top:22px;display:inline-flex;align-items:center;gap:7px;border:1px solid #b98e99;border-radius:30px;color:var(--wine);padding:9px 18px;font-size:13px;font-weight:600;letter-spacing:.5px}.status{font-size:12px;color:var(--wine);margin:8px 0 0}.status:empty{display:none}button:focus-visible,input:focus-visible{outline:2px solid #772c42;outline-offset:4px}@media(prefers-reduced-motion:reduce){.playing .disc{animation:none}}
-</style></head><body><main id="card">
-<div class="eyebrow">♡</div>
-<div class="art"><div class="disc" aria-hidden="true"></div><div class="cover"><span class="fallback">♡</span><img src="cover.png" alt="Gift cover" onerror="this.hidden=true;this.style.display='none'"></div></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#233c32">
+<title>For you ♡</title>
 
-<h1>For you, with love ♡</h1><p class="subtitle">DIGE CHE KONAM KE INO DOST DARI!</p>
-<div class="player"><button class="play" id="play" aria-label="Play music"><svg viewBox="0 0 24 24" id="icon"><path d="M8 5v14l11-7z"/></svg></button><div class="track"><div class="trackname">BAD ZAAT</div><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><div class="times"><span id="current">0:00</span><span id="duration">0:00</span></div></div></div>
-<audio id="audio" src="music.mp3" preload="metadata"></audio>
-<div class="status" id="status" role="status"></div><div class="footer">HBD SISI JOON💕</div>
-</main><script>
-const a=document.getElementById('audio'),b=document.getElementById('play'),s=document.getElementById('seek'),c=document.getElementById('current'),d=document.getElementById('duration'),msg=document.getElementById('status'),card=document.getElementById('card');
-const fmt=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
-function update(){const p=a.paused;card.classList.toggle('playing',!p);b.setAttribute('aria-label',p?'Play music':'Pause music');document.getElementById('icon').innerHTML=p?'<path d="M8 5v14l11-7z"/>':'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';}
-b.onclick=async()=>{if(a.paused){try{await a.play();msg.textContent=''}catch(e){msg.textContent='Music could not be played. Check the audio file.'}}else a.pause()};
-['play','pause','ended'].forEach(e=>a.addEventListener(e,update));a.addEventListener('loadedmetadata',()=>d.textContent=fmt(a.duration));a.addEventListener('timeupdate',()=>{c.textContent=fmt(a.currentTime);if(Number.isFinite(a.duration)&&a.duration>0){s.value=100*a.currentTime/a.duration;s.style.setProperty('--progress',s.value+'%')}});s.oninput=()=>{if(Number.isFinite(a.duration))a.currentTime=Number(s.value)*a.duration/100};
-</script></body></html>
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --ink:#20352c;
+  --wine:#772c42;
+  --paper:#f8f3e9;
+  --sage:#a9bca5;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:30px 18px;
+  background:
+    radial-gradient(ellipse at 15% 8%,#91aa91,transparent 55%),
+    linear-gradient(155deg,#3b5948,#20362e);
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+}
+
+main{
+  width:min(100%,410px);
+  border-radius:30px;
+  overflow:hidden;
+  background:var(--paper);
+  box-shadow:0 24px 70px #10271d70;
+  position:relative;
+  text-align:center;
+  padding:24px 24px 27px;
+}
+
+.eyebrow{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  color:#586b5c;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:center;
+  margin:0 0 23px;
+}
+
+.eyebrow:before,.eyebrow:after{
+  content:"";
+  width:26px;
+  height:1px;
+  background:#a4b09d;
+}
+
+.art{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.13;
+  margin:0 auto 22px;
+  display:grid;
+  place-items:center;
+}
+
+.disc{
+  position:absolute;
+  width:78%;
+  aspect-ratio:1;
+  right:0;
+  top:3%;
+  border-radius:50%;
+  background:repeating-radial-gradient(
+    circle,#262b29 0 2px,#373c38 3px 4px,#171d1a 5px 6px
+  );
+  box-shadow:0 8px 18px #18261c40;
+  transform:rotate(-20deg);
+}
+
+.disc:after{
+  content:"";
+  position:absolute;
+  inset:37%;
+  border-radius:50%;
+  background:radial-gradient(circle,#202b23 0 12%,#adbc9f 13% 100%);
+}
+
+.cover{
+  position:absolute;
+  left:0;
+  top:5%;
+  width:81%;
+  aspect-ratio:1;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 12px 25px #28382b50;
+  background:linear-gradient(145deg,#c1d1b6,#73947d);
+  display:grid;
+  place-items:center;
+}
+
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+}
+
+.fallback{font:italic 54px Georgia,serif;color:#f8f3e9}
+.playing .disc{animation:spin 5s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+h1{
+  font:700 clamp(23px,6.2vw,30px)/1.16 Georgia,serif;
+  letter-spacing:-.7px;
+  margin:0 auto 8px;
+  max-width:330px;
+  color:#263a2f;
+}
+
+.subtitle{
+  font:italic 14px/1.6 Arial,sans-serif;
+  color:#667267;
+  margin:0 0 22px;
+}
+
+.player{
+  border-radius:21px;
+  background:#e6eadc;
+  padding:17px 15px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+}
+
+.play{
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:50%;
+  background:var(--wine);
+  color:white;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex:none;
+  box-shadow:0 4px 10px #772c4230;
+}
+
+.play svg{width:23px;height:23px;fill:currentColor}
+.track{flex:1;min-width:0}
+
+.trackname{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:#45574a;
+  margin-bottom:7px;
+}
+
+input{
+  display:block;
+  width:100%;
+  height:5px;
+  margin:7px 0 8px;
+  appearance:none;
+  -webkit-appearance:none;
+  border-radius:8px;
+  background:linear-gradient(
+    to right,#772c42 var(--progress,0%),#bac7b5 var(--progress,0%)
+  );
+  cursor:pointer;
+}
+
+input::-webkit-slider-thumb{
+  appearance:none;
+  -webkit-appearance:none;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--wine);
+}
+
+input::-moz-range-thumb{
+  width:13px;
+  height:13px;
+  border:0;
+  border-radius:50%;
+  background:var(--wine);
+}
+
+.times{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:#556459;
+  font-variant-numeric:tabular-nums;
+}
+
+.footer{
+  margin-top:22px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #b98e99;
+  border-radius:30px;
+  color:var(--wine);
+  padding:9px 18px;
+  font:600 13px Arial,sans-serif;
+  letter-spacing:.5px;
+  background:transparent;
+  cursor:pointer;
+}
+
+.status{font-size:12px;color:var(--wine);margin:8px 0 0}
+.status:empty{display:none}
+
+button:focus-visible,input:focus-visible{
+  outline:2px solid #772c42;
+  outline-offset:4px;
+}
+
+/* Birthday message */
+#birthdayModal{
+  border:0;
+  padding:0;
+  background:transparent;
+  color:var(--ink);
+  width:min(390px,calc(100% - 36px));
+  max-height:calc(100% - 40px);
+  overflow:auto;
+  border-radius:28px;
+}
+
+#birthdayModal::backdrop{
+  background:rgba(22,39,30,.55);
+  backdrop-filter:blur(4px);
+}
+
+#birthdayModal[open]{
+  animation:cardIn .4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.birthday-card{
+  background:var(--paper);
+  border:1px solid #d6cbbd;
+  border-radius:28px;
+  padding:32px 24px 25px;
+  text-align:center;
+  box-shadow:0 18px 60px #10271d50;
+}
+
+.birthday-card .eyebrow{margin-bottom:20px}
+
+.birthday-card h2{
+  font:700 clamp(25px,7vw,32px)/1.2 Georgia,serif;
+  color:var(--wine);
+  margin:0 0 16px;
+  letter-spacing:-.6px;
+}
+
+.birthday-card p{
+  font:italic 17px/1.65 Georgia,serif;
+  margin:0 0 14px;
+}
+
+@font-face {
+  font-family: 'IranNastaliq';
+  src: url('./IranNastaliq.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.birthday-card .private-note {
+  font-family: 'IranNastaliq', Tahoma, serif;
+  font-size: 17px;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 2.2;
+  direction: rtl;
+  text-align: center;
+  color: #772c42;
+  border-top: 1px solid #c9cbbb;
+  margin: 20px 0 0;
+  padding: 14px 0 0;
+}
+
+.close-card{
+  margin-top:20px;
+  border:1px solid #b98e99;
+  border-radius:30px;
+  padding:9px 20px;
+  color:var(--wine);
+  background:transparent;
+  font:600 13px Arial,sans-serif;
+  cursor:pointer;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(12px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Gentle confetti */
+#confetti{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:9999;
+}
+
+.confetti-piece{
+  position:absolute;
+  top:-30px;
+  left:var(--x);
+  width:var(--size);
+  height:var(--size);
+  background:var(--color);
+  border-radius:2px;
+  opacity:0;
+  animation:fall var(--time) var(--delay) ease-in forwards;
+}
+
+.confetti-piece.heart{
+  background:none;
+  color:var(--color);
+  font-size:var(--size);
+  line-height:1;
+}
+
+@keyframes fall{
+  0%{opacity:0;transform:translate(0,-20px) rotate(0)}
+  10%{opacity:1}
+  85%{opacity:1}
+  100%{
+    opacity:0;
+    transform:translate(var(--drift),105vh) rotate(var(--turn));
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .playing .disc{animation:none}
+  #birthdayModal[open]{animation:none}
+  #confetti{display:none}
+}
+</style>
+</head>
+
+<body>
+<main id="card">
+  <div class="eyebrow">♡</div>
+
+  <div class="art">
+    <div class="disc" aria-hidden="true"></div>
+    <div class="cover">
+      <span class="fallback">♡</span>
+      <img src="cover.png" alt="Gift cover"
+        onerror="this.hidden=true;this.style.display='none'">
+    </div>
+  </div>
+
+  <h1>For you, with love ♡</h1>
+  <p class="subtitle">DIGE CHE KONAM KE INO DOST DARI!</p>
+
+  <div class="player">
+    <button class="play" id="play" aria-label="Play music">
+      <svg viewBox="0 0 24 24" id="icon">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </button>
+
+    <div class="track">
+      <div class="trackname">BAD ZAAT</div>
+      <input id="seek" type="range" min="0" max="100"
+        value="0" step="0.1" aria-label="Seek">
+      <div class="times">
+        <span id="current">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" src="music.mp3" preload="metadata"></audio>
+  <div class="status" id="status" role="status"></div>
+
+  <button class="footer" id="openBirthday" aria-haspopup="dialog">
+    HBD SISI JOON💕
+  </button>
+</main>
+
+<dialog id="birthdayModal" aria-labelledby="birthdayTitle">
+  <div class="birthday-card">
+    <div class="eyebrow">♡</div>
+    <h2 id="birthdayTitle">Happy Birthday, Sisi!</h2>
+
+    <p>
+      To more memories, more laughter,<br>
+      and more birthdays together
+    </p>
+
+    <p>So lucky to have you 💗</p>
+
+    <p class="private-note" lang="fa" dir="rtl">
+      فقط کاش سطح درکت بهتر بشه و دیگه مزاحم هم نشی🙏
+    </p>
+
+    <button class="close-card" id="closeBirthday">Close ♡</button>
+  </div>
+</dialog>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+const a = document.getElementById('audio');
+const b = document.getElementById('play');
+const s = document.getElementById('seek');
+const c = document.getElementById('current');
+const d = document.getElementById('duration');
+const msg = document.getElementById('status');
+const card = document.getElementById('card');
+
+const fmt = n => Number.isFinite(n)
+  ? Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2,'0')
+  : '0:00';
+
+function update(){
+  const p = a.paused;
+  card.classList.toggle('playing', !p);
+  b.setAttribute('aria-label', p ? 'Play music' : 'Pause music');
+  document.getElementById('icon').innerHTML = p
+    ? '<path d="M8 5v14l11-7z"/>'
+    : '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+}
+
+b.onclick = async () => {
+  if(a.paused){
+    try{
+      await a.play();
+      msg.textContent = '';
+    }catch(e){
+      msg.textContent = 'Music could not be played. Check the audio file.';
+    }
+  }else{
+    a.pause();
+  }
+};
+
+['play','pause','ended'].forEach(e => a.addEventListener(e, update));
+
+a.addEventListener('loadedmetadata', () => {
+  d.textContent = fmt(a.duration);
+});
+
+a.addEventListener('timeupdate', () => {
+  c.textContent = fmt(a.currentTime);
+  if(Number.isFinite(a.duration) && a.duration > 0){
+    s.value = 100 * a.currentTime / a.duration;
+    s.style.setProperty('--progress', s.value + '%');
+  }
+});
+
+s.oninput = () => {
+  if(Number.isFinite(a.duration)){
+    a.currentTime = Number(s.value) * a.duration / 100;
+  }
+};
+
+/* Birthday card — independent of the audio player */
+const modal = document.getElementById('birthdayModal');
+const openButton = document.getElementById('openBirthday');
+const closeButton = document.getElementById('closeBirthday');
+const confetti = document.getElementById('confetti');
+
+function celebrate(){
+  confetti.replaceChildren();
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    return;
+  }
+
+  const colors = ['#e78eac','#f5b8cb','#d9bce9','#b9d8bd','#f2d5a5'];
+  const count = window.innerWidth < 600 ? 38 : 65;
+
+  for(let i = 0; i < count; i++){
+    const piece = document.createElement('span');
+    const heart = i % 3 === 0;
+
+    piece.className = 'confetti-piece' + (heart ? ' heart' : '');
+    if(heart) piece.textContent = '♥';
+
+    piece.style.setProperty('--x', Math.random() * 100 + '%');
+    piece.style.setProperty('--size', (8 + Math.random() * 9) + 'px');
+    piece.style.setProperty('--color', heart
+      ? colors[i % 2]
+      : colors[Math.floor(Math.random() * colors.length)]);
+    piece.style.setProperty('--time', (2.4 + Math.random() * 1.8) + 's');
+    piece.style.setProperty('--delay', (Math.random() * .8) + 's');
+    piece.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+    piece.style.setProperty('--turn', (Math.random() * 360 - 180) + 'deg');
+
+    piece.addEventListener('animationend', () => piece.remove(), {once:true});
+    confetti.appendChild(piece);
+  }
+}
+
+openButton.addEventListener('click', () => {
+  if(!modal.open){
+    modal.showModal();
+    celebrate();
+  }
+});
+
+closeButton.addEventListener('click', () => modal.close());
+
+modal.addEventListener('close', () => {
+  confetti.replaceChildren();
+  openButton.focus();
+});
+</script>
+</body>
+</html>
